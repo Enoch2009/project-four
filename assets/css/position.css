@@ -1,0 +1,27 @@
+.container{
+    width: 800px;
+    height: 500px;
+    background-color: navy;
+    color: red;
+    padding: 10px;
+    position: relative;
+}
+.item{
+    width: 100px;
+    height: 100px;
+    background-color: purple;
+    margin: 10px;
+   position: absolute;
+    right: 10px;            
+    bottom: 10px;
+}
+.container h1{
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+}
+.container p{
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
