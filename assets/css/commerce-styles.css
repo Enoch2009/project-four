@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+.logo{
+    width: 50px;
+    display: block;
+}
+.hero-text{
+    background-color: blue;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+.hero-text h2{
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+.hero-text p{
+    margin-bottom: 20px;
+}
+.hero-cta{
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: white;
+    color: blue;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.hero-cta:hover{
+    background-color: orange;
+}
+.my-header{
+    width: 100%;
+    background-color: navy;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.desktop-menu > ul{
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+.desktop-menu ul li a{
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    text-transform: uppercase;
+    display: block;
+    transition: color 0.2s ease;
+}
+.desktop-menu > ul > li:hover{
+    color: red;
+}
+.desktop-menu .dropdown{
+    position: relative;
+}
+.desktop-menu .dropdown-menu{
+    position: absolute;
+    top: 100%;
+    display: none;
+    left: 0;
+    background-color: navy;
+    list-style: none;
+    min-width: 160px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+.desktop-menu .dropdown:hover .dropdown-menu{
+    display: block;
+}
+.desktop-menu .dropdown-menu li a{
+    padding: 15px 20px;
+}
