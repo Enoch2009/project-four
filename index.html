@@ -4,58 +4,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/commerce-styles.css">
     <title>Ecommerce</title>
 </head>
 <body>
     <header class="my-header">
         <div>
-            <img class="logo" id="logo" src="assets/image/logo.png" alt="">
+            <img class="logo" id="logo" src="assets/image/logo.png" alt="Company Logo">
         </div>
         <nav class="desktop-menu">
             <ul>
-                <li><a href="." ><i class="fa-solid fa-house"></i>home</a></li>
-                <li><a href="about.html"><i class="fa-solid fa-info"></i>about</a></li>
-                <li><a href="product.html"><i class="fa-solid fa-briefcase"></i>product</a></li>
-                <li><a href="#"><i class="fa-solid fa-users"></i>account</a>
-                <ul>
-                    <li><a href="register.html">register</a></li>
-                    <li><a href="login.html">login</a></li>
-                </ul>
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> home</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-info"></i> about</a></li>
+                <li><a href="products.html"><i class="fa-solid fa-briefcase"></i> products</a></li>
+                <li class="dropdown">
+                    <a href="#"><i class="fa-solid fa-users"></i> account</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="register.html"><i class="fa-solid fa-user-plus"></i> register</a></li>
+                        <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> login</a></li>
+                    </ul>
                 </li>
-                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i>contact</a></li>
-            
+                <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> contact</a></li>
             </ul>
         </nav>
-        <div class="mobile-menu">
-            <div></div>
+
+        <!-- NEW FEATURE: Cart button with live item count badge in the header -->
+        <button class="cart-btn" id="open-cart-btn" aria-label="Open Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <!-- NEW FEATURE: Added id="mobile-menu-btn" so JavaScript can toggle mobile navigation -->
+        <div class="mobile-menu" id="mobile-menu-btn" aria-label="Toggle Menu">
             <div></div>
             <div></div>
             <div></div>
         </div>
     </header>
+
+    <!-- NEW FEATURE: Hero banner section using the .hero-text class -->
+    <section class="hero-text">
+        <h2>Upgrade Your Audio Experience</h2>
+        <p>Shop wireless, gaming, and studio headsets built for all-day comfort.</p>
+        <a href="#products-section" class="hero-cta">Shop Now</a>
+    </section>
+
     <main>
-        <section>
-            <h1 class="section-title" id="section-title">Products and Services</h1>
-            <div>
-             <figure>
-                <img src="assets/image/headset.101.jpg" alt="">
-                <figcaption>My headset For Men</figcaption>
-             </figure>
+        <!-- NEW FEATURE: Added id="products-section" for smooth anchor scrolling from the hero button -->
+        <section class="products-section" id="products-section">
+            <h1>Products and Services</h1>
+
+            <!-- NEW FEATURE: Category filter buttons to filter products dynamically -->
+            <div class="filter-bar" role="group" aria-label="Filter products by category">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="wireless">Wireless</button>
+                <button class="filter-btn" data-category="gaming">Gaming</button>
+                <button class="filter-btn" data-category="studio">Studio</button>
             </div>
-            <div>
-            <figure>
-                <img src="assets/image/headset.102.jpg" alt="">
-                <figcaption>My headset For Men</figcaption>
-            </figure>
-            </div>
-            <div>
-                <figure>
-                    <img src="assets/image/headset.103.jpg" alt="">
-                    <figcaption>My Headset For Men</figcaption>
-                </figure>
+
+            <div class="product-grid">
+                <!-- NEW FEATURE: Added data-category, data-name, and data-price attributes for filtering and cart logic -->
+                <div class="product-card" data-category="wireless" data-name="My Headset For Men - Wireless" data-price="79.99">
+                    <figure>
+                        <img src="assets/image/headset.101.jpg" alt="Black Wireless Headset">
+                        <figcaption>My Headset For Men</figcaption>
+                    </figure>
+                    <!-- NEW FEATURE: Added price display and Add to Cart button -->
+                    <p class="price">$79.99</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-category="gaming" data-name="My Headset For Men - Gaming" data-price="99.99">
+                    <figure>
+                        <img src="assets/image/headset.102.jpg" alt="Gaming Headset with Mic">
+                        <figcaption>My Headset For Men</figcaption>
+                    </figure>
+                    <p class="price">$99.99</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-category="studio" data-name="My Headset For Men - Studio" data-price="129.99">
+                    <figure>
+                        <img src="assets/image/headset.103.jpg" alt="Over-Ear Studio Headset">
+                        <figcaption>My Headset For Men</figcaption>
+                    </figure>
+                    <p class="price">$129.99</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
             </div>
         </section>
     </main>
+
+    <!-- NEW FEATURE: Slide-out shopping cart drawer -->
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart-btn" id="close-cart-btn" aria-label="Close Cart">&times;</button>
+        </div>
+        <ul class="cart-items" id="cart-items">
+            <li class="empty-cart-msg">Your cart is currently empty.</li>
+        </ul>
+        <div class="cart-footer">
+            <p class="cart-total">Total: $<span id="cart-total">0.00</span></p>
+            <button class="checkout-btn" id="checkout-btn">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- NEW FEATURE: Dark backdrop overlay when cart drawer is open -->
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+
+    <!-- NEW FEATURE: Site footer with newsletter signup form -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Ecommerce Store. All rights reserved.</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <label for="newsletter-email">Get deals:</label>
+                <input type="email" id="newsletter-email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </footer>
+
+    <!-- NEW FEATURE: Linked external JavaScript file for interactivity -->
+    <script src="assets/js/app.js"></script>
 </body>
 </html>
